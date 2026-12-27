@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call of the Void — Support</title>
+<meta name="description" content="Help with the game Call of the Void («Зов Бездны»)">
+<style>
+:root { color-scheme: light dark; --ink: #1d2529; --soft: #5b686e; --bg: #fbfaf7; --line: #dcd9d0; --link: #0b6170; }
+@media (prefers-color-scheme: dark) { :root { --ink: #e6e9e8; --soft: #9fabae; --bg: #12191c; --line: #2c373b; --link: #7cc6d2; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 42rem; margin: 0 auto; padding: 1.25rem 1.25rem 4rem; }
+nav { display: flex; gap: 1.25rem; padding-bottom: .75rem; border-bottom: 1px solid var(--line); }
+nav a { padding: .5rem 0; }
+nav a[aria-current] { color: var(--ink); font-weight: 600; text-decoration: none; }
+h1 { font-size: 1.7rem; line-height: 1.25; margin: 1.75rem 0 .5rem; text-wrap: balance; }
+h2 { font-size: 1.15rem; margin: 2rem 0 .4rem; }
+h1 + p { color: var(--soft); }
+p, ul { margin: .6rem 0; } ul { padding-left: 1.25rem; } li { margin: .35rem 0; }
+a { color: var(--link); overflow-wrap: anywhere; }
+.one article:not(.on) { display: none; }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="#en" lang="en">English</a><a href="#ru" lang="ru">Русский</a></nav>
+<article id="en" lang="en">
+<h1>Call of the Void: Support</h1>
+<p>Write to us at <a href="mailto:basiliano2k21@gmail.com">basiliano2k21@gmail.com</a>. Tell us what happened, your iPhone or iPad model and your iOS version. A screenshot helps.</p>
+<h2>I paid, but the coins did not arrive</h2>
+<ul>
+<li>Check your internet connection and restart the game.</li>
+<li>In the game, tap Menu → Purchase help → Check purchases.</li>
+<li>If the coins are still missing, tap Contact us on the same screen. The email will already include your support code and purchase numbers.</li>
+</ul>
+<h2>How do I get a refund?</h2>
+<p>Only Apple can refund a purchase. Tap Menu → Purchase help → Request a refund, or go to <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. If Apple approves the refund, the coins are removed from your balance.</p>
+<h2>I am stuck</h2>
+<p>Tap Hint. The first three hints are free; after that, hints cost coins. You can also skip a mini-game for coins. Chapters 1 and 2 can be finished without buying anything.</p>
+<h2>Where are my progress and coins stored?</h2>
+<p>On your device. They do not transfer to your other devices. If you delete the game, they are deleted with it.</p>
+<h2>How do I turn off play statistics or delete them?</h2>
+<p>Open Settings → Play statistics. To delete data that was already sent, copy your Player ID there and email it to us. Details are in the <a href="../#en">Privacy Policy</a>.</p>
+</article>
+<article id="ru" lang="ru">
+<h1>«Зов Бездны»: поддержка</h1>
+<p>Напишите нам на <a href="mailto:basiliano2k21@gmail.com">basiliano2k21@gmail.com</a>. Расскажите, что случилось, и укажите модель iPhone или iPad и версию iOS. Поможет снимок экрана.</p>
+<h2>Деньги списались, а монетки не пришли</h2>
+<ul>
+<li>Проверьте интернет и перезапустите игру.</li>
+<li>В игре нажмите «Меню» → «Помощь с покупкой» → «Проверить покупки».</li>
+<li>Если монеток всё ещё нет, нажмите там же «Написать нам». Код поддержки и номера покупок уже будут в письме.</li>
+</ul>
+<h2>Как вернуть деньги?</h2>
+<p>Вернуть деньги может только Apple. Нажмите «Меню» → «Помощь с покупкой» → «Вернуть деньги» или откройте <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. Если Apple одобрит возврат, монетки спишутся со счёта.</p>
+<h2>Не получается пройти дальше</h2>
+<p>Нажмите «Подсказка». Первые три подсказки бесплатные, следующие стоят монетки. Мини-игру тоже можно пропустить за монетки. Главы 1 и 2 можно пройти без покупок.</p>
+<h2>Где хранятся прогресс и монетки?</h2>
+<p>На вашем устройстве. На другие устройства они не переносятся. Если удалить игру, они удалятся вместе с ней.</p>
+<h2>Как выключить статистику или удалить её?</h2>
+<p>Откройте «Настройки» → «Статистика прохождения». Чтобы удалить уже отправленные данные, скопируйте там ID игрока и пришлите его нам. Подробности — в <a href="../#ru">политике конфиденциальности</a>.</p>
+</article>
+</main>
+<script>
+// Показывается один язык: из адреса (#ru, #en), иначе язык устройства. Без скриптов видны оба.
+function show() {
+  var want = location.hash.slice(1);
+  if (want !== "ru" && want !== "en") want = /^ru/i.test(navigator.language || "") ? "ru" : "en";
+  document.body.className = "one";
+  document.documentElement.lang = want;
+  document.querySelectorAll("article").forEach(function (a) { a.classList.toggle("on", a.id === want); });
+  document.querySelectorAll("nav a").forEach(function (a) {
+    if (a.lang === want) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  scrollTo(0, 0);
+}
+addEventListener("hashchange", show);
+show();
+</script>
+</body>
+</html>
